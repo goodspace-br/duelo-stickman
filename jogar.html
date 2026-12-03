@@ -2479,7 +2479,11 @@ function p2pSocket() {
     const p = (peer = new Peer(P2P_PREFIX + code, p2pOpts()));
     p.on('open', () => { room = { code, names: [clean(name)], looks: [cleanLook(look)], first: 0, scene: -1, joined: false, rematch: new Set() }; ack({ ok: true, code }); });
     p.on('connection', (c) => {
-      if (conn || !room) { c.on('open', () => { c.send({ ev: 'joined', m: { ok: false, err: 'Sala cheia.' } }); setTimeout(() => c.close(), 300); }); return; }
+      if (!room || (room.joined && conn && conn.open)) { c.on('open', () => { c.send({ ev: 'joined', m: { ok: false, err: 'Sala cheia.' } }); setTimeout(() => c.close(), 300); }); return; }
+      // Antes da partida começar, uma tentativa nova substitui a anterior (ex.: amigo tentou de novo ou abriu o link duas vezes).
+      const old = conn; conn = null;
+      if (old) { try { old.close(); } catch (_) {} }
+      if (room.joined) { room.joined = false; room.names.length = 1; room.looks.length = 1; }
       wire(c);
     });
     p.on('error', (e) => {
@@ -2492,7 +2496,7 @@ function p2pSocket() {
     host = false; pendingAck = ack;
     code = String(code || '').toUpperCase().trim();
     const p = (peer = new Peer(p2pOpts()));
-    joinTimer = setTimeout(() => { ackOnce({ ok: false, err: 'Não foi possível conectar. Confira o código ou tente em outra rede (Wi-Fi/4G).' }); reset(); }, 15000);
+    joinTimer = setTimeout(() => { ackOnce({ ok: false, err: 'Não foi possível conectar. Confira o código ou tente em outra rede (Wi-Fi/4G).' }); reset(); }, 25000);
     p.on('open', () => {
       const c = p.connect(P2P_PREFIX + code, { reliable: true });
       wire(c);
@@ -2573,8 +2577,11 @@ const net = {
   },
   join(code, name, look) {
     if (!code.trim()) return ($('#onStatus').textContent = 'Digite o código da sala.');
-    $('#onStatus').textContent = 'Conectando...';
-    this.ready(() => this.socket.emit('join', { code, name, look }, (r) => { if (!r.ok) $('#onStatus').textContent = r.err; }));
+    if (this.joining) return;
+    this.joining = true; $('#bJoin').disabled = true;
+    $('#onStatus').textContent = 'Conectando... (pode levar alguns segundos)';
+    const done = () => { this.joining = false; $('#bJoin').disabled = false; };
+    this.ready(() => this.socket.emit('join', { code, name, look }, (r) => { done(); if (!r.ok) $('#onStatus').textContent = r.err; }));
   },
 };
 function snapshot() {
