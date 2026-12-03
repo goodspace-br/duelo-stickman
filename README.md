@@ -5,7 +5,7 @@ Duelo de stickmen por turnos com arco, bazuca e granada, jogado no navegador.
 - `index.html`: página de apresentação, com SEO e imagens
 - `jogar.html`: o jogo (1 jogador, 2 na mesma tela e online)
 - `peerjs.min.js`: biblioteca PeerJS 1.5.5 (MIT), que faz a conexão direta entre os jogadores
-- `img/`: imagens da página e de compartilhamento
+- `arena-*.jpg`, `og.jpg` e `favicon.svg`: imagens da página e de compartilhamento (na raiz)
 
 ## Modo online
 
