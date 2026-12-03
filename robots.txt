@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rafaelbernardesgood-bot.github.io/duelo-stickman/sitemap.xml

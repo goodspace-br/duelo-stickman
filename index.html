@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Duelo Stickman – Jogo de arco online grátis contra amigos</title>
+<meta name="description" content="Duelo de stickmen por turnos com arco, bazuca e granada. Jogue grátis no navegador, sem cadastro: contra o robô, com um amigo na mesma tela ou online pelo link.">
+<meta name="keywords" content="jogo de arco, stickman, jogo online grátis, jogo com amigos, jogo de navegador, duelo">
+<link rel="canonical" href="https://rafaelbernardesgood-bot.github.io/duelo-stickman/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0f1622">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Duelo Stickman – desafie um amigo no arco">
+<meta property="og:description" content="Arco, bazuca e granada em 5 arenas. Grátis, no navegador, sem cadastro.">
+<meta property="og:url" content="https://rafaelbernardesgood-bot.github.io/duelo-stickman/">
+<meta property="og:image" content="https://rafaelbernardesgood-bot.github.io/duelo-stickman/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Duelo Stickman","description":"Duelo de stickmen por turnos com arco, bazuca e granada, contra o robô ou contra amigos online.","url":"https://rafaelbernardesgood-bot.github.io/duelo-stickman/","image":"https://rafaelbernardesgood-bot.github.io/duelo-stickman/og.jpg","genre":["Ação","Estratégia por turnos"],"gamePlatform":["Navegador","Celular","Computador"],"playMode":["SinglePlayer","MultiPlayer"],"inLanguage":"pt-BR","isAccessibleForFree":true,"applicationCategory":"Game","operatingSystem":"Qualquer navegador moderno","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}
+</script>
+<style>
+:root{--bg:#0f1622;--panel:#172131;--panel2:#1e2b40;--line:#2b3a52;--text:#e8eef7;--muted:#93a3ba;--accent:#f2b33d;--p1:#3d8fe0;--p2:#e2504c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none}
+.brand img{width:30px;height:30px}
+nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:15px}
+nav a:hover{color:var(--text)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:center;padding:28px 0 56px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--accent);background:rgba(242,179,61,.12);border:1px solid rgba(242,179,61,.35);border-radius:99px;padding:4px 12px;margin-bottom:14px}
+h1{font-size:clamp(38px,6vw,62px);line-height:1.02;margin:0 0 14px;letter-spacing:-.5px}
+h1 span{color:var(--accent)}
+.lead{font-size:18px;color:var(--muted);margin:0 0 26px;max-width:520px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:17px;border-radius:12px;padding:14px 22px;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--accent);color:#1a1205;box-shadow:0 8px 24px rgba(242,179,61,.28)}
+.btn.secondary{background:var(--panel2);border:1px solid var(--line)}
+.btn.secondary:hover{border-color:var(--accent)}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+.shot{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.45);transform:rotate(1.2deg)}
+section{padding:52px 0;border-top:1px solid var(--line)}
+h2{font-size:30px;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 28px}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card .ico{font-size:30px}
+.card h3{margin:8px 0 6px;font-size:19px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.card a{display:inline-block;margin-top:12px;color:var(--accent);font-weight:700;text-decoration:none}
+.weapons{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.w{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.w b{display:block}
+.w span{font-size:26px;line-height:1}
+.w small{color:var(--muted);font-size:14px}
+.arenas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.arenas figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.arenas figcaption{padding:12px 14px;font-size:15px}
+.arenas figcaption small{display:block;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:18px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#1a1205;font-weight:800;display:flex;align-items:center;justify-content:center}
+.step h3{margin:8px 0 6px;font-size:18px}
+.step p{margin:0;color:var(--muted);font-size:15px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}
+details p{color:var(--muted);margin:10px 0 0}
+.final{text-align:center}
+.final .cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:14px;text-align:center}
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;padding-top:10px}
+  .shot{transform:none}
+  .modes,.weapons,.arenas,.steps{grid-template-columns:1fr}
+  .weapons{grid-template-columns:1fr 1fr}
+  nav{display:none}
+}
+@media (max-width:420px){.weapons{grid-template-columns:1fr}.btn{width:100%;justify-content:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./"><img src="favicon.svg" alt="">Duelo Stickman</a>
+    <nav><a href="#modos">Modos</a><a href="#armas">Armas</a><a href="#arenas">Arenas</a><a href="#duvidas">Dúvidas</a></nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <div class="tag">Grátis · Sem cadastro · Celular e PC</div>
+        <h1>Mire, calcule o vento e <span>derrube seu amigo.</span></h1>
+        <p class="lead">Duelo de stickmen por turnos com arco, bazuca e granada. Abra, escolha seu boneco e jogue: contra o robô ou desafiando um amigo pelo WhatsApp.</p>
+        <div class="cta">
+          <a class="btn primary" href="jogar.html">🏹 Jogar agora</a>
+          <a class="btn secondary" href="jogar.html?online">👥 Desafiar um amigo</a>
+        </div>
+        <p class="note">Roda direto no navegador. Nada para instalar.</p>
+      </div>
+      <div class="shot"><img src="arena-escudo.jpg" width="1280" height="720" alt="Dois stickmen duelando com arco numa arena com uma barreira de pedra no meio"></div>
+    </div>
+
+    <section id="modos">
+      <h2>Três jeitos de jogar</h2>
+      <p class="sub">Sozinho, lado a lado ou cada um na sua casa.</p>
+      <div class="modes">
+        <div class="card"><div class="ico">🤖</div><h3>Contra o Robô</h3><p>Três dificuldades. O robô erra, aprende com o próprio tiro e corrige a mira, como um jogador de verdade.</p><a href="jogar.html">Jogar →</a></div>
+        <div class="card"><div class="ico">👥</div><h3>Na mesma tela</h3><p>Dois jogadores no mesmo computador ou celular, um de cada vez.</p><a href="jogar.html">Jogar →</a></div>
+        <div class="card"><div class="ico">🌐</div><h3>Online com amigos</h3><p>Crie uma sala e mande o link. Seu amigo toca e já entra na partida, cada um no seu aparelho.</p><a href="jogar.html?online">Criar sala →</a></div>
+      </div>
+    </section>
+
+    <section id="armas">
+      <h2>Seis armas, um escudo</h2>
+      <p class="sub">Cada arma muda a estratégia. O vento muda a cada turno.</p>
+      <div class="weapons">
+        <div class="w"><span>🏹</span><div><b>Flecha</b><small>Ilimitada. Headshot tira 70.</small></div></div>
+        <div class="w"><span>🔥</span><div><b>Flecha de Fogo</b><small>Queima o alvo e a madeira por 2 turnos.</small></div></div>
+        <div class="w"><span>🔱</span><div><b>Flecha Tripla</b><small>Três flechas em leque.</small></div></div>
+        <div class="w"><span>⚡</span><div><b>Perfurante</b><small>Rápida e atravessa barreiras.</small></div></div>
+        <div class="w"><span>🚀</span><div><b>Bazuca</b><small>Explode, abre cratera e empurra.</small></div></div>
+        <div class="w"><span>💣</span><div><b>Granada</b><small>Quica e explode em 3 segundos.</small></div></div>
+      </div>
+      <p class="note">🛡 Escudo de energia: bloqueia flechas e reduz explosões até o fim do turno do oponente. 📦 Air Drops e 🎈 balões dão munição e vida.</p>
+    </section>
+
+    <section id="arenas">
+      <h2>Cinco arenas que se alternam</h2>
+      <p class="sub">Obstáculos que quebram, queimam, explodem e desabam.</p>
+      <div class="arenas">
+        <figure><img src="arena-muralha.jpg" width="1280" height="720" alt="Arena com muralha de tijolos" loading="lazy"><figcaption>A Muralha Fortificada<small>Passe a flecha pela janela estreita ou derrube tudo.</small></figcaption></figure>
+        <figure><img src="arena-ruinas.jpg" width="1280" height="720" alt="Arena com colunas de pedra" loading="lazy"><figcaption>Ruínas Estratégicas<small>Corte a corda e o bloco de pedra desaba.</small></figcaption></figure>
+        <figure><img src="arena-escudo.jpg" width="1280" height="720" alt="Arena com barreira flutuante" loading="lazy"><figcaption>Arena com Escudo Aéreo<small>Jogadores perto, barreira com runas no meio.</small></figcaption></figure>
+      </div>
+      <p class="note">E mais: Planície com Barril Explosivo e Penhascos com Plataforma Móvel.</p>
+    </section>
+
+    <section id="como">
+      <h2>Como desafiar um amigo</h2>
+      <p class="sub">Leva menos de um minuto.</p>
+      <div class="steps">
+        <div class="step"><h3>Crie a sala</h3><p>Toque em “Desafiar um amigo”, escolha seu nome e visual e toque em Criar sala.</p></div>
+        <div class="step"><h3>Mande o link</h3><p>Use o botão do WhatsApp ou copie o link. Também dá para passar o código de 4 letras.</p></div>
+        <div class="step"><h3>Duelem!</h3><p>Quando o amigo entra, a partida começa sozinha. No fim, peça a revanche.</p></div>
+      </div>
+    </section>
+
+    <section id="duvidas">
+      <h2>Dúvidas</h2>
+      <details><summary>É grátis mesmo?</summary><p>Sim. Sem cadastro, sem anúncio e sem compras dentro do jogo.</p></details>
+      <details><summary>Funciona no celular?</summary><p>Sim. O jogo foi feito para toque e mouse. No celular, deitado (paisagem) fica melhor.</p></details>
+      <details><summary>Como funciona o modo online?</summary><p>Os dois aparelhos se conectam diretamente, sem servidor do jogo no meio. Se a conexão não sair, tente outra rede (por exemplo, trocar o Wi-Fi pelo 4G): algumas redes de empresas e escolas bloqueiam esse tipo de conexão.</p></details>
+      <details><summary>Preciso instalar alguma coisa?</summary><p>Não. Funciona em qualquer navegador atualizado: Chrome, Edge, Firefox ou Safari.</p></details>
+    </section>
+
+    <section class="final">
+      <h2>Pronto para o primeiro tiro?</h2>
+      <p class="sub">Uma partida dura poucos minutos.</p>
+      <div class="cta"><a class="btn primary" href="jogar.html">🏹 Jogar agora</a><a class="btn secondary" href="jogar.html?online">👥 Desafiar um amigo</a></div>
+    </section>
+  </main>
+</div>
+<footer>Duelo Stickman · Criado por Rafael</footer>
+</body>
+</html>
