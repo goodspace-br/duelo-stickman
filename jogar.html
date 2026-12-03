@@ -7,6 +7,7 @@
 <meta name="description" content="Duelo Stickman: jogo de arco, bazuca e granada por turnos. Jogue grátis no navegador contra o robô ou desafie um amigo online.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script src="peerjs.min.js"></script>
+<script data-goatcounter="https://goodspace-br.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <style>
 :root{--bg:#0f1622;--panel:#172131;--line:#2b3a52;--text:#e8eef7;--muted:#93a3ba;--accent:#f2b33d;--p1:#3d8fe0;--p2:#e2504c;--ok:#4cc38a}
 *{box-sizing:border-box}
@@ -529,7 +530,10 @@ function windFor(seed, turn) {
   return Math.round((r() * 2 - 1) * 10) / 10;
 }
 
+// Estatísticas (GoatCounter): conta eventos do jogo, sem cookies.
+function track(name) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: name, event: true }); } catch (e) {} }
 function newGame(cfg) {
+  track('partida-' + (cfg.mode === '1p' ? '1p-' + (cfg.diff || 'medium') : cfg.mode));
   const seed = cfg.seed ?? Math.floor(Math.random() * 2 ** 31);
   const scene = cfg.scene ?? (sceneCounter++ % SCENES.length);
   const wd = genWorld(seed, scene);
@@ -894,6 +898,7 @@ function timeoutTurn(fromRemote, pass) {
 
 function gameOver() {
   S.phase = 'over';
+  track('fim-' + S.mode);
   const [a, b] = S.players;
   let title;
   if (!a.alive && !b.alive) { title = 'Empate! 💥'; series.lastWin = -1; }
@@ -2570,9 +2575,10 @@ const net = {
       if (!r.ok) return ($('#onStatus').textContent = r.err);
       const msg = encodeURIComponent('Te desafio no Duelo Stickman! 🏹 Entra na minha sala: ' + inviteLink(r.code));
       $('#onStatus').innerHTML = `Sala criada: <div class="code">${r.code}</div>Mande o convite para seu amigo:
-        <div class="row" style="margin-top:8px"><a class="go" style="text-decoration:none;text-align:center" target="_blank" rel="noopener" href="https://wa.me/?text=${msg}">WhatsApp</a><button class="ghost" id="bCopy">Copiar link</button></div>
+        <div class="row" style="margin-top:8px"><a class="go" style="text-decoration:none;text-align:center" target="_blank" rel="noopener" href="https://wa.me/?text=${msg}" onclick="track('convite-whatsapp')">WhatsApp</a><button class="ghost" id="bCopy">Copiar link</button></div>
         <div style="margin-top:8px">Aguardando o amigo entrar...</div>`;
-      $('#bCopy').onclick = () => copyInvite(r.code);
+      $('#bCopy').onclick = () => { track('convite-copiado'); copyInvite(r.code); };
+      track('sala-criada');
     }));
   },
   join(code, name, look) {
@@ -2619,6 +2625,7 @@ function boot() {
   if (sala && /^[A-Za-z]{4}$/.test(sala)) {
     showScreen('#scrOn'); $('#codeIn').value = sala.toUpperCase();
     $('#onStatus').textContent = 'Você foi convidado para a sala ' + sala.toUpperCase() + '. Escolha seu nome e toque em Entrar.';
+    track('convite-aberto');
   }
   let last = performance.now();
   (function frame(now) {
