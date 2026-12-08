@@ -1,4 +1,4 @@
-# Duelo Stickman
+# Duelo Stickman https://goodspace-br.github.io/duelo-stickman/
 
 Duelo de stickmen por turnos com arco, bazuca e granada, jogado no navegador.
 
